@@ -1,0 +1,52 @@
+name: Deep voice audition
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/deep-voice-audition.yml
+      - voice-lab/deep-voice.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-auditions
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate one deep philosophical voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install TTS dependencies
+        run: python -m pip install --upgrade pip edge-tts mutagen
+      - name: Generate the deep audition
+        run: python voice-lab/deep-voice.py
+      - name: Upload the audition MP3
+        uses: actions/upload-artifact@v4
+        with:
+          name: deep-voice-audition-${{ github.run_number }}
+          path: voice-lab/audio/deep_edge_christopher.mp3
+          retention-days: 30
+      - name: Publish audio and gallery manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-lab/audio/deep_edge_christopher.mp3 voice-lab/manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish deep philosophical voice audition [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
