@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T06:08:29+00:00",
+  "generated_at": "2026-12-24T08:06:15+00:00",
   "script_file": "voice-lab/script.txt",
-  "script_word_count": 123,
+  "script_word_count": 108,
   "items": [
     {
       "id": "edge_us_guy",
@@ -226,6 +226,21 @@
       "error": null,
       "generated_at": "2026-12-24T06:08:29+00:00",
       "generation_seconds": 38.02
+    },
+    {
+      "id": "deep_edge_christopher",
+      "label": "Deep audition · Christopher",
+      "engine": "Edge TTS",
+      "voice": "en-US-ChristopherNeural · rate -7% · pitch -8Hz",
+      "accent": "American English",
+      "gender": "Male",
+      "file": "voice-lab/audio/deep_edge_christopher.mp3",
+      "format": "MP3",
+      "duration_seconds": 41.57,
+      "generation_seconds": 3.92,
+      "status": "ready",
+      "error": null,
+      "generated_at": "2026-12-24T08:06:15+00:00"
     }
   ]
 }
