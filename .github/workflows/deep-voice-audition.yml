@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: voice-auditions
+  group: deep-voice-audition
   cancel-in-progress: false
 
 jobs:
