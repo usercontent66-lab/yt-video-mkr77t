@@ -25,7 +25,7 @@ button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);pa
 <div class="topline"><div class="eyebrow">Wildlife · Nature · Cinematic narration</div><div id="status" class="status">Loading audition library…</div></div>
 <h1>Find the voice for the story.</h1>
 <p class="lead">Compare every voice using the same short wildlife-documentary narration. Listen for warmth, clarity, pacing, pronunciation and whether the voice can carry a longer 11–15 minute video without becoming tiring.</p>
-<section class="script"><h2>Shared audition script</h2><div id="scriptText">Before sunrise, the valley is almost silent. A soft layer of mist moves above the wetlands, while the first birds begin to call from the reeds. Across the open grassland, the light slowly reveals a herd moving through the distance. Every part of this landscape has its own rhythm. Small insects stir beneath the leaves. Water shifts around the rocks. Somewhere beyond the trees, a predator watches and waits. As the morning grows brighter, the scene changes again. Wings cross the sky, shadows stretch across the fields, and the wind carries the sounds of a world coming alive. These quiet moments remind us that nature is never truly still. Even when the landscape looks peaceful, an extraordinary story is unfolding all around us.</div></section>
+<section class="script"><h2>Shared audition script</h2><div id="scriptText">Loading shared audition text…</div></section>
 <div class="tools"><input id="search" type="search" placeholder="Search voice, accent or provider…" aria-label="Search voices">
 <select id="engine" aria-label="Filter by provider"><option value="all">All providers</option><option value="Edge TTS">Edge TTS</option><option value="Kokoro-ONNX">Kokoro-ONNX</option></select>
 <select id="gender" aria-label="Filter by voice type"><option value="all">All voices</option><option value="Female">Female</option><option value="Male">Male</option></select><button id="refresh" type="button">Refresh list</button></div>
@@ -80,7 +80,7 @@ button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);pa
   try{
    const response=await fetch(manifestUrl+"?t="+Date.now(),{cache:"no-store"});
    if(!response.ok)throw new Error("Manifest not available ("+response.status+")");
-   const data=await response.json();items=Array.isArray(data.items)?data.items:[];
+   const data=await response.json();items=Array.isArray(data.items)?data.items:[];\n   try{const scriptResponse=await fetch("voice-lab/script.txt?t="+Date.now(),{cache:"no-store"});if(scriptResponse.ok)el("scriptText").textContent=await scriptResponse.text();}catch(_){}
    el("status").textContent="Updated "+String(data.generated_at||"").replace("T"," ").slice(0,16)+" UTC";render();
   }catch(error){
    el("status").textContent="Waiting for first run";
